@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule Backup for Windows - free download</title>
+<meta name="description" content="Free Windows app that backs up folders on a schedule, to another drive or another PC on your network.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231f2937'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%236b7280' stroke-width='11'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%2322c55e' stroke-width='11' stroke-dasharray='101 145' transform='rotate(-90 32 32)'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 "Segoe UI",system-ui,sans-serif;color:#1f2937;background:#f8fafc}
+.wrap{max-width:860px;margin:auto;padding:0 20px}
+header{background:#1f2937;color:#fff;text-align:center;padding:56px 0 64px}
+h1{font-size:38px;line-height:1.2;margin:14px 0 8px}
+header p{color:#d1d5db;max-width:520px;margin:0 auto 28px}
+.btn{display:inline-block;background:#22c55e;color:#052e16;font-weight:600;text-decoration:none;padding:14px 30px;border-radius:8px}
+.btn:hover{background:#4ade80}
+header small{display:block;margin-top:12px;color:#9ca3af}
+h2{font-size:22px;margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px}
+.card b{display:block;margin-bottom:4px}
+.app{background:#fff;border:1px solid #d1d5db;border-radius:10px;margin-top:-28px;overflow-x:auto;font-size:14px}
+.app div{padding:10px 14px;border-bottom:1px solid #e5e7eb;font-weight:600}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+td,th{text-align:left;padding:9px 14px;border-bottom:1px solid #f1f5f9;font-weight:400}
+th{color:#6b7280}
+ol{padding-left:22px}
+.note{background:#fef9c3;border-radius:10px;padding:14px 18px;margin-top:16px}
+footer{text-align:center;color:#6b7280;padding:40px 20px;font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="text-align:left;font-size:14px;margin-bottom:18px"><a href="/" style="color:#9ca3af;text-decoration:none">&larr; ZENO software</a></div>
+  <div class="wrap">
+    <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#111827"/><circle cx="32" cy="32" r="23" fill="none" stroke="#6b7280" stroke-width="11"/><circle cx="32" cy="32" r="23" fill="none" stroke="#22c55e" stroke-width="11" stroke-dasharray="101 145" transform="rotate(-90 32 32)"/></svg>
+    <h1>Schedule Backup</h1>
+    <p>Back up your folders automatically, to another drive or to another PC on your network. Free for Windows.</p>
+    <a class="btn" href="https://github.com/hafsalhsoman-png/schedule-backup/releases/latest/download/ScheduleBackupSetup.exe">Download for Windows</a>
+    <small>Version 1.0 &middot; under 100 KB &middot; needs .NET Framework 4, included in Windows 10</small>
+  </div>
+</header>
+<main class="wrap">
+  <div class="app" aria-label="Example of the job list">
+    <div>Schedule Backup</div>
+    <table>
+      <tr><th>Job</th><th>From &rarr; to</th><th>Schedule</th><th>Last result</th></tr>
+      <tr><td>Office files</td><td>D:\Work &rarr; E:\Backup</td><td>Daily 6:00 PM</td><td>OK, 42 files copied</td></tr>
+      <tr><td>Server share</td><td>\\PC2\Projects &rarr; F:\Backup</td><td>Daily 8:00 PM</td><td>Running 45%</td></tr>
+    </table>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><b>Folder and PC backup</b>Copy to a USB disk, another drive or a shared network folder.</div>
+    <div class="card"><b>Runs on schedule</b>Daily, weekly or every few hours, even when the app is closed.</div>
+    <div class="card"><b>Only what changed</b>After the first run, new and changed files are copied.</div>
+    <div class="card"><b>Keeps deleted files</b>Mirror your folder and move deleted files to a separate place.</div>
+    <div class="card"><b>Shows progress</b>A percentage in the app and an icon near the clock.</div>
+    <div class="card"><b>Log for every job</b>See what was copied and what was skipped.</div>
+  </div>
+
+  <h2>How to install</h2>
+  <ol>
+    <li>Download <code>ScheduleBackupSetup.exe</code> and open it.</li>
+    <li>Click <b>Yes</b> to install. No administrator password is needed.</li>
+    <li>Click <b>New job</b>, choose your folders and time, and save.</li>
+  </ol>
+  <div class="note">The setup file is not code-signed, so Windows may show "Windows protected your PC". Choose <b>More info</b>, then <b>Run anyway</b>, if you downloaded it from this page.</div>
+
+  <h2>Good to know</h2>
+  <p>Scheduled backups run while you are signed in to Windows. Files locked by other programs are skipped and listed in the log.</p>
+</main>
+<footer>
+  <a href="https://github.com/hafsalhsoman-png/schedule-backup">Source code on GitHub</a>
+</footer>
+</body>
+</html>
