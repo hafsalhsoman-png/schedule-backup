@@ -31,7 +31,7 @@ h1 span{background:linear-gradient(90deg,#4ade80,#22d3ee);-webkit-background-cli
 .hero small{display:block;margin-top:14px;color:#94a3b8;font-size:14px}
 
 /* app window */
-.app{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:-64px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.18);font-size:14px}
+.app{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:-64px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.18);max-width:836px;margin-left:auto;margin-right:auto}
 .app .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#0f172a;color:#cbd5e1;font-weight:600}
 .app .bar b{width:10px;height:10px;border-radius:50%;background:#334155}
 .app .bar span{margin-left:8px}
@@ -91,16 +91,7 @@ footer a{color:inherit}
 </div>
 
 <main class="wrap">
-  <div class="app" aria-label="Example of the job list">
-    <div class="bar"><b></b><b></b><b></b><span>Schedule Backup</span></div>
-    <div class="scroll">
-    <table>
-      <tr><th>Job</th><th>From &rarr; to</th><th>Schedule</th><th>Last result</th></tr>
-      <tr><td>Office files</td><td>D:\Work &rarr; E:\Backup</td><td>Daily 6:00 PM</td><td class="ok">OK, 42 files copied</td></tr>
-      <tr><td>Server share</td><td>\\PC2\Projects &rarr; F:\Backup</td><td>Daily 8:00 PM</td><td><span class="run">Running 45%<i></i></span></td></tr>
-    </table>
-    </div>
-  </div>
+  <div class="app"><img src="app.png" alt="Schedule Backup window showing four backup jobs with their schedules and results" width="836" height="399" style="display:block;width:100%;height:auto"></div>
 
   <section>
     <h2>What it does</h2>
