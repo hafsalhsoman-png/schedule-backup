@@ -28,7 +28,15 @@ h2{font-size:26px;margin:56px 0 6px}
 .bubble .who{font-size:13px;font-weight:600;color:#15803d}
 .bubble .meta{font-size:12px;color:#6b7280;margin-top:4px}
 .empty{color:#6b7280;text-align:center;padding:20px}
-.contact{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;text-align:center}
+.contact{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row input{flex:2 1 200px}.row select{flex:1 1 180px}
+.contact input,.contact select,.contact textarea{font:inherit;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;width:100%}
+.contact textarea{resize:vertical}
+.contact button{border:0;cursor:pointer;align-self:flex-start;font:inherit;font-weight:600}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#f-msg{min-height:1.4em;font-size:15px}
+#f-msg.ok{color:#15803d}#f-msg.bad{color:#b91c1c}
 footer{text-align:center;color:#6b7280;padding:40px 20px;font-size:14px}
 </style>
 </head>
@@ -54,31 +62,76 @@ footer{text-align:center;color:#6b7280;padding:40px 20px;font-size:14px}
   </div>
 
   <h2>What our customers say</h2>
-  <p class="sub">Real messages from real customers.</p>
+  <p class="sub">Messages from our customers.</p>
   <div class="chat" id="reviews"></div>
 
-  <h2>Talk to us</h2>
-  <div class="contact" id="contact">Contact details coming soon.</div>
+  <h2>Post your review</h2>
+  <p class="sub">Tell us how our software works for you. We read every message and publish it after a quick check.</p>
+  <form class="contact" id="form" novalidate>
+    <div class="row">
+      <input id="f-name" name="name" placeholder="Your name" maxlength="60" required>
+      <select id="f-product" name="product" aria-label="Software">
+        <option value="">Which software?</option>
+        <option>Schedule Backup</option>
+        <option>ZENO POS</option>
+        <option>Cheque Printer</option>
+        <option>Biometric Attendance</option>
+        <option>Accounts</option>
+        <option>Tailor Shop ERP</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <textarea id="f-text" name="text" rows="4" maxlength="600" placeholder="Write your review (10 to 600 characters)" required></textarea>
+    <input class="trap" id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="btn" id="f-send">Post review</button>
+    <div id="f-msg" role="status"></div>
+  </form>
 </main>
 <footer>&copy; ZENO</footer>
 
 <script>
-// Add real customer messages here. Each one appears as a chat bubble.
-// Example: { name: "Customer name", product: "ZENO POS", text: "What the customer wrote.", date: "Dec 2026" }
-var REVIEWS = [];
-
+var API = "https://zeno-reviews.hafsalhs.workers.dev";
 var box = document.getElementById("reviews");
-if (!REVIEWS.length) {
-  box.innerHTML = '<div class="empty">Customer reviews will appear here.</div>';
-}
-REVIEWS.forEach(function (r) {
+
+function bubble(r) {
   var b = document.createElement("div");
   b.className = "bubble";
   var who = document.createElement("div"); who.className = "who"; who.textContent = r.name;
   var text = document.createElement("div"); text.textContent = r.text;
-  var meta = document.createElement("div"); meta.className = "meta"; meta.textContent = [r.product, r.date].filter(Boolean).join(" · ");
+  var meta = document.createElement("div"); meta.className = "meta";
+  meta.textContent = [r.product, (r.created || "").slice(0, 10)].filter(Boolean).join(" · ");
   b.appendChild(who); b.appendChild(text); b.appendChild(meta);
-  box.appendChild(b);
+  return b;
+}
+
+fetch(API + "/reviews").then(function (res) { return res.json(); }).then(function (rows) {
+  box.textContent = "";
+  if (!rows.length) { box.innerHTML = '<div class="empty">Be the first to post a review below.</div>'; return; }
+  rows.forEach(function (r) { box.appendChild(bubble(r)); });
+}).catch(function () {
+  box.innerHTML = '<div class="empty">Reviews could not be loaded right now.</div>';
+});
+
+var form = document.getElementById("form"), msg = document.getElementById("f-msg"), send = document.getElementById("f-send");
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  msg.className = ""; msg.textContent = "";
+  var name = document.getElementById("f-name").value.trim();
+  var text = document.getElementById("f-text").value.trim();
+  if (!name) { msg.className = "bad"; msg.textContent = "Enter your name."; return; }
+  if (text.length < 10) { msg.className = "bad"; msg.textContent = "Write at least 10 characters."; return; }
+  send.disabled = true;
+  fetch(API + "/reviews", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: name, product: document.getElementById("f-product").value, text: text, website: document.getElementById("f-web").value })
+  }).then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
+    .then(function (r) {
+      if (r.ok) { msg.className = "ok"; msg.textContent = "Thank you. Your review will appear after we check it."; form.reset(); }
+      else { msg.className = "bad"; msg.textContent = r.d.error || "Something went wrong. Try again."; }
+    })
+    .catch(function () { msg.className = "bad"; msg.textContent = "Could not send. Check your connection and try again."; })
+    .then(function () { send.disabled = false; });
 });
 </script>
 </body>
