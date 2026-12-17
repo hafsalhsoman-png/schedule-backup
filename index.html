@@ -98,7 +98,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <nav>
   <div class="wrap">
     <a class="logo" href="/"><i>Z</i>ZENO</a>
-    <ul><li><a href="#software">Software</a></li><li><a href="#reviews-top">Reviews</a></li><li><a href="#post">Post a review</a></li></ul>
+    <ul><li><a href="#software">Software</a></li><li><a href="/schedule_backup/">Free download</a></li></ul>
   </div>
 </nav>
 
@@ -143,86 +143,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="card"><div class="ico">&#129525;</div><span class="tag soon">Details soon</span><b>Tailor Shop ERP</b><p>Orders, measurements and delivery for tailoring shops.</p></div>
     </div>
   </section>
-
-  <section id="reviews-top">
-    <h2>What our customers say</h2>
-    <p class="sub">Messages from our customers.</p>
-    <div class="chat" id="reviews"></div>
-  </section>
-
-  <section id="post">
-    <h2>Post your review</h2>
-    <p class="sub">Tell us how our software works for you. We read every message and publish it after a quick check.</p>
-    <form class="contact" id="form" novalidate>
-      <div class="row">
-        <input id="f-name" name="name" placeholder="Your name" maxlength="60" required>
-        <select id="f-product" name="product" aria-label="Software">
-          <option value="">Which software?</option>
-          <option>Schedule Backup</option>
-          <option>ZENO POS</option>
-          <option>Cheque Printer</option>
-          <option>Biometric Attendance</option>
-          <option>Accounts</option>
-          <option>Tailor Shop ERP</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <textarea id="f-text" name="text" rows="4" maxlength="600" placeholder="Write your review (10 to 600 characters)" required></textarea>
-      <input class="trap" id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn" id="f-send">Post review</button>
-      <div id="f-msg" role="status"></div>
-    </form>
-  </section>
 </main>
 
 <footer>
   <div class="wrap"><span>&copy; ZENO</span><span>zenoapp.bid</span></div>
 </footer>
 
-<script>
-var API = "https://zeno-reviews.hafsalhs.workers.dev";
-var box = document.getElementById("reviews");
 
-function bubble(r) {
-  var b = document.createElement("div");
-  b.className = "bubble";
-  var who = document.createElement("div"); who.className = "who"; who.textContent = r.name;
-  var text = document.createElement("div"); text.textContent = r.text;
-  var meta = document.createElement("div"); meta.className = "meta";
-  meta.textContent = [r.product, (r.created || "").slice(0, 10)].filter(Boolean).join(" · ");
-  b.appendChild(who); b.appendChild(text); b.appendChild(meta);
-  return b;
-}
-
-fetch(API + "/reviews").then(function (res) { return res.json(); }).then(function (rows) {
-  box.textContent = "";
-  if (!rows.length) { box.innerHTML = '<div class="empty">Be the first to post a review below.</div>'; return; }
-  rows.forEach(function (r) { box.appendChild(bubble(r)); });
-}).catch(function () {
-  box.innerHTML = '<div class="empty">Reviews could not be loaded right now.</div>';
-});
-
-var form = document.getElementById("form"), msg = document.getElementById("f-msg"), send = document.getElementById("f-send");
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  msg.className = ""; msg.textContent = "";
-  var name = document.getElementById("f-name").value.trim();
-  var text = document.getElementById("f-text").value.trim();
-  if (!name) { msg.className = "bad"; msg.textContent = "Enter your name."; return; }
-  if (text.length < 10) { msg.className = "bad"; msg.textContent = "Write at least 10 characters."; return; }
-  send.disabled = true;
-  fetch(API + "/reviews", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: name, product: document.getElementById("f-product").value, text: text, website: document.getElementById("f-web").value })
-  }).then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
-    .then(function (r) {
-      if (r.ok) { msg.className = "ok"; msg.textContent = "Thank you. Your review will appear after we check it."; form.reset(); }
-      else { msg.className = "bad"; msg.textContent = r.d.error || "Something went wrong. Try again."; }
-    })
-    .catch(function () { msg.className = "bad"; msg.textContent = "Could not send. Check your connection and try again."; })
-    .then(function () { send.disabled = false; });
-});
-</script>
 </body>
 </html>
