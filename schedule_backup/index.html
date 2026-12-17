@@ -144,7 +144,7 @@ footer a{color:inherit}
 
   <section id="post">
     <h2>Post your review</h2>
-    <p class="sub">Tried Schedule Backup? Tell us how it works for you. We publish reviews after a quick check.</p>
+    <p class="sub">Tried Schedule Backup? Tell us how it works for you. Your review shows on this page right away.</p>
     <form class="contact" id="form" novalidate>
       <input id="f-name" name="name" placeholder="Your name" maxlength="60" required>
       <textarea id="f-text" name="text" rows="4" maxlength="600" placeholder="Write your review (10 to 600 characters)" required></textarea>
@@ -192,7 +192,7 @@ form.addEventListener("submit", function (e) {
     body: JSON.stringify({ name: name, product: PRODUCT, text: text, website: document.getElementById("f-web").value }) })
     .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
     .then(function (r) {
-      if (r.ok) { msg.className = "ok"; msg.textContent = "Thank you. Your review will appear after we check it."; form.reset(); }
+      if (r.ok) { msg.className = "ok"; msg.textContent = "Thank you. Your review is posted."; var first = box.querySelector(".empty"); if (first) box.textContent = ""; box.insertBefore(bubble({ name: name, text: text, created: new Date().toISOString() }), box.firstChild); form.reset(); }
       else { msg.className = "bad"; msg.textContent = r.d.error || "Something went wrong. Try again."; }
     })
     .catch(function () { msg.className = "bad"; msg.textContent = "Could not send. Check your connection and try again."; })
