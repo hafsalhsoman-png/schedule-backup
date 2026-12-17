@@ -68,6 +68,20 @@ footer{background:var(--bg);color:#94a3b8;margin-top:80px;padding:34px 0;font-si
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:inherit}
 
+.chat{background:linear-gradient(180deg,#e8efe9,#dde7df);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.bubble{background:#fff;border-radius:14px 14px 14px 3px;padding:12px 16px;max-width:580px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.bubble .who{font-size:13px;font-weight:700;color:var(--g2)}
+.bubble .meta{font-size:12px;color:var(--mut);margin-top:4px}
+.empty{color:#64748b;text-align:center;padding:22px}
+.contact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.contact input,.contact textarea{font:inherit;padding:11px 13px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;width:100%}
+.contact input:focus,.contact textarea:focus{outline:2px solid #86efac;border-color:var(--g)}
+.contact textarea{resize:vertical}
+.contact button{border:0;cursor:pointer;align-self:flex-start;font:inherit;font-weight:700}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#f-msg{min-height:1.4em;font-size:15px}
+#f-msg.ok{color:#15803d}#f-msg.bad{color:#b91c1c}
+.freebadge{display:inline-block;margin-top:16px;font-weight:700;color:#86efac}
 @media(max-width:700px){h1{font-size:34px}nav ul{gap:16px}}
 </style>
 </head>
@@ -86,7 +100,7 @@ footer a{color:inherit}
     <h1>Schedule <span>Backup</span></h1>
     <p>Back up your folders automatically, to another drive or to another PC on your network. Set it once and forget it.</p>
     <a class="btn" href="https://github.com/hafsalhsoman-png/schedule-backup/releases/latest/download/ScheduleBackupSetup.exe">Download for Windows</a>
-    <small>Version 1.0 &middot; under 100 KB &middot; needs .NET Framework 4, included in Windows 10</small>
+    <span class="freebadge">100% free to download and use</span><small>Version 1.0 &middot; under 100 KB &middot; needs .NET Framework 4, included in Windows 10</small>
   </div>
 </div>
 
@@ -122,9 +136,27 @@ footer a{color:inherit}
     <div class="good">Scheduled backups run while you are signed in to Windows. Files locked by other programs are skipped and listed in the log.</div>
   </section>
 
+  <section id="reviews-top">
+    <h2>What customers say</h2>
+    <p class="sub">Messages from people who use Schedule Backup.</p>
+    <div class="chat" id="reviews"></div>
+  </section>
+
+  <section id="post">
+    <h2>Post your review</h2>
+    <p class="sub">Tried Schedule Backup? Tell us how it works for you. We publish reviews after a quick check.</p>
+    <form class="contact" id="form" novalidate>
+      <input id="f-name" name="name" placeholder="Your name" maxlength="60" required>
+      <textarea id="f-text" name="text" rows="4" maxlength="600" placeholder="Write your review (10 to 600 characters)" required></textarea>
+      <input class="trap" id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn" id="f-send">Post review</button>
+      <div id="f-msg" role="status"></div>
+    </form>
+  </section>
+
   <div class="cta">
     <h2>Protect your files today</h2>
-    <p>Free, small and easy to set up.</p>
+    <p>Free to download and use. Small and easy to set up.</p>
     <a class="btn" href="https://github.com/hafsalhsoman-png/schedule-backup/releases/latest/download/ScheduleBackupSetup.exe">Download for Windows</a>
   </div>
 </main>
@@ -132,5 +164,40 @@ footer a{color:inherit}
 <footer>
   <div class="wrap"><span>&copy; ZENO</span><a href="https://github.com/hafsalhsoman-png/schedule-backup">Source code on GitHub</a></div>
 </footer>
+<script>
+var API = "https://zeno-reviews.hafsalhs.workers.dev", PRODUCT = "Schedule Backup";
+var box = document.getElementById("reviews");
+function bubble(r) {
+  var b = document.createElement("div"); b.className = "bubble";
+  var who = document.createElement("div"); who.className = "who"; who.textContent = r.name;
+  var text = document.createElement("div"); text.textContent = r.text;
+  var meta = document.createElement("div"); meta.className = "meta"; meta.textContent = (r.created || "").slice(0, 10);
+  b.appendChild(who); b.appendChild(text); b.appendChild(meta);
+  return b;
+}
+fetch(API + "/reviews").then(function (res) { return res.json(); }).then(function (rows) {
+  rows = rows.filter(function (r) { return r.product === PRODUCT; });
+  box.textContent = "";
+  if (!rows.length) { box.innerHTML = '<div class="empty">Be the first to post a review below.</div>'; return; }
+  rows.forEach(function (r) { box.appendChild(bubble(r)); });
+}).catch(function () { box.innerHTML = '<div class="empty">Reviews could not be loaded right now.</div>'; });
+var form = document.getElementById("form"), msg = document.getElementById("f-msg"), send = document.getElementById("f-send");
+form.addEventListener("submit", function (e) {
+  e.preventDefault(); msg.className = ""; msg.textContent = "";
+  var name = document.getElementById("f-name").value.trim(), text = document.getElementById("f-text").value.trim();
+  if (!name) { msg.className = "bad"; msg.textContent = "Enter your name."; return; }
+  if (text.length < 10) { msg.className = "bad"; msg.textContent = "Write at least 10 characters."; return; }
+  send.disabled = true;
+  fetch(API + "/reviews", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: name, product: PRODUCT, text: text, website: document.getElementById("f-web").value }) })
+    .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, d: d }; }); })
+    .then(function (r) {
+      if (r.ok) { msg.className = "ok"; msg.textContent = "Thank you. Your review will appear after we check it."; form.reset(); }
+      else { msg.className = "bad"; msg.textContent = r.d.error || "Something went wrong. Try again."; }
+    })
+    .catch(function () { msg.className = "bad"; msg.textContent = "Could not send. Check your connection and try again."; })
+    .then(function () { send.disabled = false; });
+});
+</script>
 </body>
 </html>
